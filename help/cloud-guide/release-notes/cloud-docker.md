@@ -32,9 +32,9 @@ topic_v2:
     internal-label: Optimization
   - id: d095671a-1355-40aa-8b5f-06c33c68080b
     internal-label: Security
-source-git-commit: e6e0bd8e116b2f0b93557b6aeb2aac7cbb8e1d8a
+source-git-commit: 20c3ed7b632d940ccb63a4c1c506969867e72e36
 workflow-type: tm+mt
-source-wordcount: '4535'
+source-wordcount: '4586'
 ht-degree: 0%
 ---
 # Pacchetto Docker cloud
@@ -50,7 +50,15 @@ Le note sulla versione includono:
 
 <!--Add release notes below-->
 
-## v1.4.10 {#latest}
+## v1.4.11 {#latest}
+
+Data di rilascio: 19 novembre 2026
+
+- ![nuova icona](../../assets/new.svg) **Nginx** — Aggiunta dell&#39;indice dell&#39;immagine v1.30.7.<!-- MCLOUD-16080 -->
+- ![nuova icona](../../assets/new.svg) **Immagine base PHP 8.1 FPM aggiornata**—Aggiornamento dell&#39;immagine Cloud Docker `php-fpm` 8.1 all&#39;immagine base `php:8.1-fpm` (PHP 8.1.34).<!-- MCLOUD-16082 -->
+- ![icona correzione](../../assets/fix.svg) **Protezione avanzata Java**—È stato valutato l&#39;utilizzo di Java negli strumenti Cloud e sono state applicate le correzioni e le attenuazioni richieste.<!-- MCLOUD-16055 -->
+
+## v1.4.10
 
 Data di rilascio: 08 ottobre 2026
 
