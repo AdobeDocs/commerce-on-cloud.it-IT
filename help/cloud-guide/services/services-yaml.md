@@ -25,9 +25,9 @@ role_v2:
 topic_v2:
   - id: d095671a-1355-40aa-8b5f-06c33c68080b
     internal-label: Security
-source-git-commit: 35ab85b64dabcaab652e3f0025b99bdcba81a080
+source-git-commit: 0cc9fc7a7e7c02d42104727aa3fb3dd4430f0888
 workflow-type: tm+mt
-source-wordcount: '1176'
+source-wordcount: '1229'
 ht-degree: 0%
 ---
 # Configurare i servizi
@@ -63,7 +63,7 @@ Adobe Commerce su infrastruttura cloud supporta i seguenti servizi, che possono 
 - [OpenSearch](opensearch.md)
 
 >[!NOTE]
->[Aggiornare RabbitMQ in sequenza tra le versioni disponibili](https://experienceleague.adobe.com/it/docs/commerce-on-cloud/user-guide/configure/service/rabbitmq#upgrading-the-rabbitmq-service). Ad esempio, non eseguire l’aggiornamento direttamente da 3.9 a 4.1.
+>[Aggiornare RabbitMQ in sequenza tra le versioni disponibili](https://experienceleague.adobe.com/en/docs/commerce-on-cloud/user-guide/configure/service/rabbitmq#upgrading-the-rabbitmq-service). Ad esempio, non eseguire l’aggiornamento direttamente da 3.9 a 4.1.
 >
 >Per garantire che le code di messaggi personalizzate vengano ricreate in RabbitMQ dopo l’aggiornamento a una nuova versione, attiva una distribuzione completa.
 
@@ -209,7 +209,7 @@ Nei progetti di infrastruttura cloud di Adobe Commerce, il servizio [relazioni](
 
 ## Versioni del servizio
 
-Le versioni distribuite e testate nell’infrastruttura cloud determinano il supporto per la versione del servizio e la compatibilità per Adobe Commerce sull’infrastruttura cloud, che a volte differisce dalle versioni supportate dalle distribuzioni Adobe Commerce on-premise. Consulta [Requisiti di sistema](https://experienceleague.adobe.com/it/docs/commerce-operations/installation-guide/system-requirements) nella guida _Installazione_ per un elenco delle dipendenze software di terze parti testate da Adobe con specifiche versioni di Adobe Commerce e Magento Open Source.
+Le versioni distribuite e testate nell’infrastruttura cloud determinano il supporto per la versione del servizio e la compatibilità per Adobe Commerce sull’infrastruttura cloud, che a volte differisce dalle versioni supportate dalle distribuzioni Adobe Commerce on-premise. Consulta [Requisiti di sistema](https://experienceleague.adobe.com/en/docs/commerce-operations/installation-guide/system-requirements) nella guida _Installazione_ per un elenco delle dipendenze software di terze parti testate da Adobe con specifiche versioni di Adobe Commerce e Magento Open Source.
 
 ### Controlli di fine del ciclo di vita del software
 
@@ -235,6 +235,10 @@ Non è possibile eseguire direttamente il downgrade della versione del servizio 
 ### Aggiorna versione del servizio installata
 
 È possibile aggiornare la versione del servizio installata aggiornando la configurazione del servizio nel file `services.yaml`.
+
+>[!IMPORTANT]
+>
+>In Adobe Commerce su infrastruttura cloud, non è possibile aggiornare MariaDB direttamente dalla versione 10.4 alla versione 11.4. Esegui prima l’aggiornamento dalla versione 10.4 alla versione 10.11, quindi dalla versione 10.11 alla versione 11.4. Utilizzare `type: mysql:10.11` per il primo aggiornamento e `type: mysql:11.4` per il secondo. Attendere il completamento di ogni distribuzione, quindi [verificare la versione del servizio](#service-relationships) prima di procedere all&#39;aggiornamento successivo.
 
 1. Modificare il valore [`type`](#type) per il servizio nel file `.magento/services.yaml`:
 
