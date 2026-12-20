@@ -23,13 +23,11 @@ topic_v2:
     internal-label: Troubleshooting
   - id: d095671a-1355-40aa-8b5f-06c33c68080b
     internal-label: Security
-source-git-commit: 52e52563cfe435f28ab153f737b537ebb476ab92
+source-git-commit: 4297fbcec0f27e1be271f3b8d2d5cd8bf130a180
 workflow-type: tm+mt
-source-wordcount: 1713
+source-wordcount: '1816'
 ht-degree: 0%
-
 ---
-
 # Servizio e-mail SendGrid
 
 Il servizio proxy SMTP (Simple Mail Transfer Protocol) di SendGrid fornisce l&#39;autenticazione e la reputazione delle e-mail in uscita, incluso il supporto per:
@@ -40,11 +38,11 @@ Il servizio proxy SMTP (Simple Mail Transfer Protocol) di SendGrid fornisce l&#3
 * Registrazione del dominio personalizzato (solo per Pro)
 * Integrazione automatizzata per gli ambienti di integrazione Starter e Pro. Gli ambienti Pro Production e Staging richiedono il provisioning e la configurazione manuali durante il processo di provisioning hardware IaaS (Infrastructure as a Service)
 
-Il proxy SMTP SendGrid non deve essere utilizzato come server e-mail generico per ricevere e-mail in arrivo o per essere utilizzato con campagne di e-mail marketing. Se prevedi di importare e inviare e-mail di benvenuto a un numero elevato di clienti (ad esempio, 10.000 o più), suddividi l’importazione e l’invio tramite e-mail in più giorni. Questa procedura consente di rispettare i limiti di invio giornalieri e protegge la reputazione del mittente.
+Il proxy SMTP SendGrid non deve essere utilizzato come server e-mail generico per ricevere e-mail in arrivo o per essere utilizzato con campagne di e-mail marketing. Se prevedi di importare e inviare e-mail di benvenuto a un numero elevato di clienti (ad esempio, 10.000 o più), suddividi l’importazione e l’invio tramite e-mail in più giorni. Questa procedura consente di mantenere i limiti di invio giornalieri e protegge la reputazione del mittente.
 
 >[!TIP]
 >
->Assicurati di aver configurato gli indirizzi e-mail appropriati per lo store nell’Amministratore da Store > Configurazione > Generale per evitare problemi relativi al recapito messaggi e alla verifica del dominio. Deselezionare **[!UICONTROL Use Default]** e sostituire i valori predefiniti con un dominio di tua proprietà. I servizi e-mail del dominio pubblico/condiviso, come gmail.com e outlook.com, non devono essere configurati come indirizzo e-mail del mittente quando si inviano e-mail tramite Sendgrid.
+>Per evitare problemi di recapito messaggi e verifica del dominio, verifica la configurazione dell’indirizzo e-mail dell’archivio dal menu Amministratore (Archivi > Configurazione > Generale). Deseleziona **[!UICONTROL Use Default]** e sostituisci i valori predefiniti con un dominio di tua proprietà. I servizi e-mail di dominio pubblico o condiviso, come gmail.com e outlook.com, non devono essere configurati come indirizzo e-mail del mittente quando si inviano e-mail tramite Sendgrid.
 
 ## Abilitare o disabilitare l’e-mail
 
@@ -70,11 +68,11 @@ Se possibile, includi le seguenti informazioni nella richiesta:
 * il periodo in questione (solo negli ultimi 30 giorni)
 * oggetto dell’e-mail
 
-Per gestire meglio le impostazioni di consegna e-mail, utilizza il tuo [server SMTP o il provider del servizio di consegna e-mail](https://experienceleague.adobe.com/it/docs/commerce-admin/systems/communications/email-communications). Puoi anche registrarti al tuo servizio SendGrid per seguire da vicino lo stack del servizio Cloud.
+Per gestire in modo più efficace le impostazioni di recapito e-mail, utilizza il tuo [server SMTP o provider di servizi di recapito e-mail](https://experienceleague.adobe.com/it/docs/commerce-admin/systems/communications/email-communications). Per seguire da vicino lo stack di Cloud Service, è inoltre possibile registrarsi per il proprio account del servizio SendGrid.
 
 >[!IMPORTANT]
 >
->Se si utilizza il proprio account SendGrid, non si riceverà più il supporto SendGrid tramite Adobe.
+>Se si utilizza un account SendGrid personalizzato, è necessario gestirlo in modo indipendente e gestire eventuali problemi direttamente con SendGrid anziché tramite il supporto Adobe.
 >
 >Per abilitare il servizio SendGrid proprietario o aggiornare una chiave API esistente, [invia un ticket di supporto Adobe Commerce](https://experienceleague.adobe.com/it/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide#submit-ticket) e includi la chiave API per l&#39;account SendGrid.
 
@@ -92,16 +90,16 @@ DKIM è una tecnologia di autenticazione e-mail che consente ai provider di serv
 
 ### Autenticazione del mittente e del dominio
 
-Affinché SendGrid possa inviare e-mail transazionali per tuo conto dagli ambienti di produzione Pro o di staging, devi configurare le impostazioni DNS in modo da includere le tre voci DNS del sottodominio SendGrid. A ogni account SendGrid viene assegnato un record `TXT` univoco utilizzato per autenticare le e-mail in uscita.
+Per abilitare SendGrid per l’invio di e-mail transazionali per conto dell’utente da ambienti di produzione Pro o di staging, configura le impostazioni DNS in modo da includere le tre voci DNS del sottodominio SendGrid. A ogni account SendGrid viene assegnato un record `TXT` univoco utilizzato per autenticare le e-mail in uscita.
 
 >[!TIP]
 >
->Assicurarsi di configurare **[!UICONTROL Sindirizzi e-mail dell&#39;archivio]** con il dominio corretto in **[!UICONTROL Stores > Configuration > General > Store Email Addresses]**. L’autenticazione del dominio viene eseguita sull’indirizzo e-mail del mittente. Se l&#39;impostazione predefinita (`example.com`) è configurata, le e-mail da `example.com` verrebbero bloccate da Sendgrid.
+>Assicurarsi di configurare **[!UICONTROL Sindirizzi e-mail dell&#39;archivio]** con il dominio corretto in **[!UICONTROL Stores > Configuration > General > Store Email Addresses]**. L’autenticazione del dominio viene eseguita sull’indirizzo e-mail del mittente. Se l&#39;impostazione predefinita (`example.com`) è configurata, Sendgrid blocca le e-mail da `example.com`.
 
 **Per abilitare l&#39;autenticazione del dominio**:
 
-1. Invia un [ticket di supporto](https://experienceleague.adobe.com/it/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide#submit-ticket) per richiedere l&#39;abilitazione di DKIM per un dominio specifico (**Solo per ambienti di staging e produzione Pro**).
-1. Aggiorna la configurazione DNS con i record `TXT` e `CNAME` forniti nel ticket di supporto.
+1. Per richiedere l&#39;abilitazione di DKIM per un dominio specifico (**Solo ambienti di staging e produzione Pro**), invia un [ticket di supporto](https://experienceleague.adobe.com/it/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide#submit-ticket).
+1. Quindi, aggiorna la configurazione DNS con i record `TXT` e `CNAME` forniti nel ticket di supporto.
 
 **Esempio di record `TXT` con ID account**:
 
@@ -137,7 +135,7 @@ me12345.mydomain.com | TXT | v=spf1 include:sendgrid.net ~all
 m1._mydomain.com | TXT | k=rsa; t=s; p=<public-key>
 ```
 
-Dopo aver configurato l&#39;autenticazione del dominio, SendGrid gestisce automaticamente i record SPF (Security Policy Framework) e DKIM. Dopo che SendGrid fornisce i record `CNAME` da aggiungere ai record DNS, è possibile aggiungere indirizzi IP dedicati e apportare altri aggiornamenti all&#39;account senza dover gestire manualmente i record SPF. Consulta [Sicurezza automatizzata e firma DKIM](https://docs.sendgrid.com/ui/account-and-settings/dkim-records#automated-security-and-your-dkim-signature).
+Dopo aver configurato l&#39;autenticazione del dominio, SendGrid gestisce automaticamente i record SPF (Security Policy Framework) e DKIM. Dopo che SendGrid fornisce i record `CNAME` da aggiungere ai record DNS, è possibile aggiungere indirizzi IP dedicati e apportare altri aggiornamenti all&#39;account senza dover gestire manualmente i record SPF. Consulta [Sicurezza automatizzata e firma DKIM](https://www.twilio.com:443/docs/sendgrid/ui/account-and-settings/dkim-records#automated-security-and-your-dkim-signature).
 
 Per verificare la configurazione DNS:
 
@@ -151,36 +149,40 @@ dig CNAME s2._domainkey.domain_name
 
 La soglia delle e-mail transazionali si riferisce al numero di messaggi e-mail transazionali che puoi inviare dagli ambienti Pro entro un periodo di tempo specifico, ad esempio 12.000 e-mail al mese da ambienti non di produzione. La soglia è progettata per proteggere dall’invio di spam e potenzialmente danneggiare la reputazione delle e-mail.
 
-Non vi sono limiti rigidi al numero di e-mail che possono essere inviate nell’ambiente di produzione, purché il punteggio di reputazione del mittente sia superiore al 95%. La reputazione è influenzata dal numero di e-mail non recapitate o rifiutate e dal fatto che i registri di posta indesiderata basati su DNS abbiano contrassegnato il dominio come potenziale origine di posta indesiderata. Vedere [Messaggi e-mail non inviati quando i crediti SendGrid sono stati superati in Adobe Commerce](https://experienceleague.adobe.com/it/docs/experience-cloud-kcs/kbarticles/ka-25701) nella _Knowledge Base di supporto di Commerce_.
+Non vi sono limiti rigidi al numero di e-mail che possono essere inviate nell’ambiente di produzione, purché il punteggio di reputazione dell’invio dell’e-mail sia pari o superiore al 95%. Il numero di e-mail non recapitate o rifiutate e se i registri di posta indesiderata basati su DNS hanno contrassegnato il dominio come potenziale origine di posta indesiderata influiscono sul punteggio. Vedere [Messaggi e-mail non inviati quando i crediti SendGrid sono stati superati in Adobe Commerce](https://experienceleague.adobe.com/it/docs/experience-cloud-kcs/kbarticles/ka-25701) nella _Knowledge Base di supporto di Commerce_.
+
+Ogni nodo Web scrive solo le e-mail inviate da tale nodo nel proprio file `/var/log/mail.log`. Il file non è aggregato tra nodi e non può essere esportato in New Relic. È quindi necessario controllare il file `mail.log` direttamente su ciascun nodo Web.
 
 **Per verificare se il numero massimo di crediti è stato superato**:
 
 1. Sulla workstation locale, passa alla directory del progetto.
 
-1. Utilizza SSH per accedere all’ambiente remoto.
+1. Utilizza SSH per connettersi a ogni nodo web nell’ambiente.
+
+   Utilizza il comando seguente per elencare l’URL SSH per ogni nodo, quindi connettiti a ogni nodo. È inoltre possibile utilizzare l&#39;opzione `--instance` per selezionare un nodo specifico. Vedere [`environment:ssh`](https://experienceleague.adobe.com/it/docs/commerce-on-cloud/user-guide/dev-tools/cloud-cli/cloud-cli-reference#environmentssh) nel riferimento a Cloud CLI.
 
    ```bash
-   magento-cloud ssh
+   magento-cloud ssh --all
    ```
 
-1. Controlla `/var/log/mail.log` per `authentication failed : Maxium credits exceeded` voci.
+1. Su ogni nodo Web, controllare il file `/var/log/mail.log` per `authentication failed : Maximum credits exceeded` voci.
 
-   Se sono presenti `authentication failed` voci di registro e la **reputazione di invio e-mail** è di almeno 95, puoi [inviare un ticket di supporto Adobe Commerce](https://experienceleague.adobe.com/it/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide#submit-ticket) per richiedere un aumento dell&#39;assegnazione del credito.
+   Se sono presenti `authentication failed` voci di registro e il punteggio di reputazione per l&#39;invio dell&#39;e-mail è pari o superiore al 95%, [invia un ticket di supporto Adobe Commerce](https://experienceleague.adobe.com/it/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide#support-case) per richiedere un aumento dell&#39;allocazione del credito.
 
->[!NOTE]
+>[!IMPORTANT]
 >
->Il file `var/log/mail.log` è un *registro in esecuzione*. Con l’aggiunta di nuove voci, le voci precedenti vengono rimosse dal file nel tempo. Nel registro è disponibile solo l’attività di registro più recente. Una volta rimosse da mail.log, le voci di registro precedenti non vengono archiviate o mantenute.
+>Il file `/var/log/mail.log` è un *registro in esecuzione* che non contiene le ultime 24 ore di attività e-mail. Quando vengono aggiunte nuove voci, le voci precedenti vengono rimosse dal file e non vengono archiviate né mantenute. Controllare il file `mail.log` su ciascun nodo Web non appena qualcuno segnala un messaggio e-mail mancante o non consegnato. Impossibile esportare il file `mail.log` in New Relic.
 
 ### Reputazione dell’invio e-mail
 
-La reputazione di invio di un’e-mail è un punteggio assegnato da un provider di servizi Internet (ISP) a una società che invia messaggi e-mail. Più alto è il punteggio, più alta è la probabilità che un ISP distribuisca messaggi alla casella in entrata di un destinatario. Se il punteggio scende al di sotto di un certo livello, l’ISP può indirizzare i messaggi alla cartella di posta indesiderata dei destinatari o persino rifiutare completamente i messaggi. Il punteggio di reputazione è determinato da diversi fattori, come una media di 30 giorni degli indirizzi IP rispetto ad altri indirizzi IP e la percentuale di reclami per spam. Consulta [8 Modi per controllare la reputazione di invio delle e-mail](https://sendgrid.com/en-us/blog/5-ways-check-sending-reputation).
+La reputazione di invio di un’e-mail è un punteggio assegnato da un provider di servizi Internet (ISP) a una società che invia messaggi e-mail. Più alto è il punteggio, più alta è la probabilità che un ISP distribuisca messaggi alla casella in entrata di un destinatario. Se il punteggio scende al di sotto di un certo livello, l’ISP può indirizzare i messaggi alla cartella di posta indesiderata dei destinatari o rifiutare completamente i messaggi. Diversi fattori, come una media di 30 giorni dei tuoi indirizzi IP rispetto ad altri indirizzi IP e il tasso di reclami per spam, determinano il punteggio di reputazione. Consulta [8 Modi per controllare la reputazione di invio delle e-mail](https://www.twilio.com/en-us/blog/insights/5-ways-check-sending-reputation).
 
 ### Elenchi di soppressione delle e-mail
 
-Un elenco di soppressione delle e-mail è un elenco di destinatari a cui le e-mail non devono essere inviate se così facendo si danneggia la reputazione del mittente e le percentuali di consegna. È richiesto dalla legge CAN-SPAM per garantire che i mittenti delle e-mail abbiano un metodo di rinuncia ai destinatari che hanno annullato l’abbonamento o contrassegnato le e-mail come spam. L’elenco di soppressione raccoglie anche e-mail non consegnate, bloccate o non valide.
+Un elenco di soppressione delle e-mail blocca la consegna agli indirizzi elencati, aiutando a proteggere la reputazione del mittente e il recapito dei messaggi. SendGrid applica l’elenco durante l’invio di e-mail in uscita, ma non convalida o limita i domini dei destinatari durante la registrazione del cliente. Adobe Commerce non dispone di una funzione incorporata che impedisce ai clienti di creare account con indirizzi e-mail da domini specifici, pertanto nel processo di registrazione è necessaria una convalida personalizzata.
 
-Per evitare che le e-mail vengano inviate alla cartella di posta indesiderata, segui l&#39;articolo sulle best practice di Sendgrid, [Why Are My Emails Going to Spam?](https://sendgrid.com/en-us/blog/10-tips-to-keep-email-out-of-the-spam-folder) (Perché le e-mail verranno inviate allo spam).
+Per evitare che le e-mail vengano inviate alla cartella di posta indesiderata, segui l&#39;articolo sulle best practice di Sendgrid, [Why Are My Email Going to Spam?](https://www.twilio.com/en-us/blog/insights/10-tips-to-keep-email-out-of-the-spam-folder) (Perché le e-mail verranno inviate allo spam).
 
 Se alcuni destinatari non ricevono le e-mail, puoi [Inviare un ticket di supporto Adobe Commerce](https://experienceleague.adobe.com/it/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide#submit-ticket) per richiedere una revisione degli elenchi di soppressione e rimuovere i destinatari, se necessario.
 
-Per ulteriori dettagli, fare riferimento a [Cos&#39;è un elenco di soppressione?](https://sendgrid.com/en-us/blog/what-is-a-suppression-list)
+Per ulteriori dettagli, fare riferimento a [Cos&#39;è un elenco di soppressione?](https://www.twilio.com/en-us/blog/insights/what-is-a-suppression-list)

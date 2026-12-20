@@ -22,13 +22,11 @@ topic_v2:
     internal-label: Troubleshooting
   - id: cdd65e7e-8839-44a2-bc21-0e03623b5dd1
     internal-label: Optimization
-source-git-commit: 50c653aa6f78056f3fa8fe300fd224693a4460b0
+source-git-commit: 255d7af6644aa5fbcba2109a08e82656896609c1
 workflow-type: tm+mt
-source-wordcount: 1371
+source-wordcount: '1432'
 ht-degree: 0%
-
 ---
-
 # Visualizzare e gestire i registri
 
 I registri per i progetti di infrastruttura cloud di Adobe Commerce sono utili per la risoluzione dei problemi relativi agli [hook di compilazione e distribuzione](../application/hooks-property.md), ai servizi cloud e all&#39;applicazione Adobe Commerce.
@@ -83,6 +81,10 @@ magento-cloud ssh -e <environment-ID> "find /var/log -name '*.gz' -exec zgrep '4
 #### Metodo 3: utilizzare New Relic (ambienti Pro)
 
 Per gli ambienti di produzione e staging Pro, utilizza i registri di New Relic per cercare record di errori specifici. Per ulteriori dettagli, vedere [Gestione registro di New Relic](../monitor/log-management.md).
+
+>[!NOTE]
+>
+>Il file `/var/log/mail.log` non è stato esportato in New Relic. Per verificare la presenza di problemi di consegna e-mail, vedere [Servizio e-mail SendGrid](../project/sendgrid.md#transactional-email-threshold) e controllare il file `mail.log` direttamente su ogni nodo Web.
 
 ### Visualizzare i registri dell’ambiente remoto
 
@@ -298,7 +300,7 @@ Poiché ogni servizio viene eseguito in un contenitore separato, i registri del 
 - **Registro lento MySQL**: `/var/log/mysql/mysql-slow.log`
 - **Registro RabbitMQ**: `/var/log/rabbitmq/rabbit@host1.log`
 
-I registri del servizio vengono archiviati e salvati per diversi periodi di tempo, a seconda del tipo di registro. Ad esempio, i registri MySQL hanno una durata più breve, che viene rimossa dopo sette giorni.
+I registri del servizio vengono archiviati e salvati per diversi periodi di tempo, a seconda del tipo di registro. Ad esempio, i registri MySQL hanno una durata più breve, che viene rimossa dopo sette giorni. L&#39;eccezione è rappresentata dal registro di posta elettronica, che è un registro in esecuzione. Le voci meno recenti vengono rimosse e non archiviate e il `mail.log` di ogni nodo Web contiene solo le e-mail inviate da tale nodo. Consulta [Servizio e-mail SendGrid](../project/sendgrid.md#transactional-email-threshold).
 
 >[!TIP]
 >
