@@ -22,13 +22,11 @@ topic_v2:
     internal-label: Troubleshooting
   - id: cdd65e7e-8839-44a2-bc21-0e03623b5dd1
     internal-label: Optimization
-source-git-commit: 50c653aa6f78056f3fa8fe300fd224693a4460b0
+source-git-commit: 255d7af6644aa5fbcba2109a08e82656896609c1
 workflow-type: tm+mt
-source-wordcount: 1371
+source-wordcount: '1432'
 ht-degree: 0%
-
 ---
-
 # Visualizzare e gestire i registri
 
 I registri per i progetti di infrastruttura cloud di Adobe Commerce sono utili per la risoluzione dei problemi relativi agli [hook di compilazione e distribuzione](../application/hooks-property.md), ai servizi cloud e all&#39;applicazione Adobe Commerce.
@@ -84,6 +82,10 @@ magento-cloud ssh -e <environment-ID> "find /var/log -name '*.gz' -exec zgrep '4
 
 Per gli ambienti di produzione e staging Pro, utilizza i registri di New Relic per cercare record di errori specifici. Per ulteriori dettagli, vedere [Gestione registro di New Relic](../monitor/log-management.md).
 
+>[!NOTE]
+>
+>Il file `/var/log/mail.log` non è stato esportato in New Relic. Per verificare la presenza di problemi di consegna e-mail, vedere [Servizio e-mail SendGrid](../project/sendgrid.md#transactional-email-threshold) e controllare il file `mail.log` direttamente su ogni nodo Web.
+
 ### Visualizzare i registri dell’ambiente remoto
 
 La maggior parte dei registri include eventi che si verificano nell’ambiente remoto. Per Pro, ci sono più nodi e ogni nodo ha registri univoci. Utilizzare quanto segue per visualizzare un elenco di tutti gli host:
@@ -128,7 +130,7 @@ ssh 1.ent-project-environment-id@ssh.region.magento.cloud "cat var/log/cron.log"
 >
 >Negli ambienti Pro Staging e Pro Production, la rotazione, la compressione e la rimozione automatica dei registri sono attivate per i file di registro con un nome di file fisso. Ogni tipo di file di registro ha un pattern e una durata di rotazione.
 >I dettagli completi sulla rotazione dei registri dell&#39;ambiente e sulla durata dei registri compressi sono disponibili in: `/etc/logrotate.conf` e `/etc/logrotate.d/<various>`.
->Per gli ambienti Pro Staging e Pro Production, è necessario [inviare un ticket di supporto Adobe Commerce](https://experienceleague.adobe.com/it/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide#submit-ticket) per richiedere modifiche alla configurazione della rotazione del registro.
+>Per gli ambienti Pro Staging e Pro Production, è necessario [inviare un ticket di supporto Adobe Commerce](https://experienceleague.adobe.com/en/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide#submit-ticket) per richiedere modifiche alla configurazione della rotazione del registro.
 
 >[!TIP]
 >
@@ -239,7 +241,7 @@ title: The configured state is not ideal
 type: warning
 ```
 
-La maggior parte dei messaggi di errore contiene una descrizione e un’azione suggerita. Utilizza il [Riferimento messaggio di errore per ECE-Tools](../dev-tools/error-reference.md) per cercare il codice di errore per ulteriori indicazioni. Per ulteriori informazioni, utilizzare [Risoluzione dei problemi di distribuzione di Adobe Commerce](https://experienceleague.adobe.com/it/docs/experience-cloud-kcs/kbarticles/ka-29640).
+La maggior parte dei messaggi di errore contiene una descrizione e un’azione suggerita. Utilizza il [Riferimento messaggio di errore per ECE-Tools](../dev-tools/error-reference.md) per cercare il codice di errore per ulteriori indicazioni. Per ulteriori informazioni, utilizzare [Risoluzione dei problemi di distribuzione di Adobe Commerce](https://experienceleague.adobe.com/en/docs/experience-cloud-kcs/kbarticles/ka-29640).
 
 ## Registri applicazioni
 
@@ -277,7 +279,7 @@ Per impostazione predefinita, i registri dell&#39;applicazione vengono compressi
 
 I file di registro archiviati vengono sempre memorizzati nella directory in cui si trovava il file originale prima della compressione.
 
-Puoi [inviare un ticket di supporto](https://experienceleague.adobe.com/home?lang=it&support-tab=home#support) per richiedere modifiche al periodo di conservazione del registro o alla configurazione di localizzazione. È possibile aumentare il periodo di conservazione fino a un massimo di 365 giorni, ridurlo per risparmiare la quota di archiviazione o aggiungere percorsi di registro aggiuntivi alla configurazione logrotate. Queste modifiche sono disponibili per i cluster Pro Staging e Production.
+Puoi [inviare un ticket di supporto](https://experienceleague.adobe.com/home?support-tab=home#support) per richiedere modifiche al periodo di conservazione del registro o alla configurazione di localizzazione. È possibile aumentare il periodo di conservazione fino a un massimo di 365 giorni, ridurlo per risparmiare la quota di archiviazione o aggiungere percorsi di registro aggiuntivi alla configurazione logrotate. Queste modifiche sono disponibili per i cluster Pro Staging e Production.
 
 Ad esempio, se si crea un percorso personalizzato per archiviare i registri nella directory `var/log/mymodule`, è possibile richiedere la rotazione del registro per questo percorso. Tuttavia, l&#39;infrastruttura corrente richiede nomi di file coerenti affinché Adobe possa configurare correttamente la rotazione del registro. Per evitare problemi di configurazione, Adobe consiglia di mantenere coerenti i nomi dei registri.
 
@@ -298,7 +300,7 @@ Poiché ogni servizio viene eseguito in un contenitore separato, i registri del 
 - **Registro lento MySQL**: `/var/log/mysql/mysql-slow.log`
 - **Registro RabbitMQ**: `/var/log/rabbitmq/rabbit@host1.log`
 
-I registri del servizio vengono archiviati e salvati per diversi periodi di tempo, a seconda del tipo di registro. Ad esempio, i registri MySQL hanno una durata più breve, che viene rimossa dopo sette giorni.
+I registri del servizio vengono archiviati e salvati per diversi periodi di tempo, a seconda del tipo di registro. Ad esempio, i registri MySQL hanno una durata più breve, che viene rimossa dopo sette giorni. L&#39;eccezione è rappresentata dal registro di posta elettronica, che è un registro in esecuzione. Le voci meno recenti vengono rimosse e non archiviate e il `mail.log` di ogni nodo Web contiene solo le e-mail inviate da tale nodo. Consulta [Servizio e-mail SendGrid](../project/sendgrid.md#transactional-email-threshold).
 
 >[!TIP]
 >
