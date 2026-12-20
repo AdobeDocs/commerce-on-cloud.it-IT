@@ -94,7 +94,7 @@ Per abilitare SendGrid per l’invio di e-mail transazionali per conto dell’ut
 
 >[!TIP]
 >
->Assicurarsi di configurare **[!UICONTROLSindirizzi e-mail dell&#39;archivio]** con il dominio corretto in **[!UICONTROL Stores > Configuration > General > Store Email Addresses]**. L’autenticazione del dominio viene eseguita sull’indirizzo e-mail del mittente. Se l&#39;impostazione predefinita (`example.com`) è configurata, Sendgrid blocca le e-mail da `example.com`.
+>Assicurarsi di configurare **[!UICONTROL Sindirizzi e-mail dell&#39;archivio]** con il dominio corretto in **[!UICONTROL Stores > Configuration > General > Store Email Addresses]**. L’autenticazione del dominio viene eseguita sull’indirizzo e-mail del mittente. Se l&#39;impostazione predefinita (`example.com`) è configurata, Sendgrid blocca le e-mail da `example.com`.
 
 **Per abilitare l&#39;autenticazione del dominio**:
 
