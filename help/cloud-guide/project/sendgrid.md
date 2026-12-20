@@ -50,7 +50,7 @@ Puoi abilitare o disabilitare le e-mail in uscita per ogni ambiente dalla consol
 
 Per impostazione predefinita, le e-mail in uscita sono abilitate negli ambienti di produzione e staging di Pro. Tuttavia, [!UICONTROL Outgoing emails] potrebbe apparire disabilitato nelle impostazioni dell&#39;ambiente finché non si imposta la proprietà `enable_smtp` tramite la [riga di comando](outgoing-emails.md#enable-emails-in-the-cli) o la [console cloud](outgoing-emails.md#enable-emails-in-the-cloud-console). Puoi abilitare le e-mail in uscita per gli ambienti di integrazione e staging per inviare e-mail di autenticazione a due fattori o reimpostare le e-mail con password per gli utenti del progetto Cloud. Consulta [Configurare le e-mail per il test](outgoing-emails.md).
 
-Se le e-mail in uscita devono essere disabilitate o riabilitate negli ambienti di produzione o staging di Pro, puoi inviare un [ticket di supporto Adobe Commerce](https://experienceleague.adobe.com/en/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide).
+Se le e-mail in uscita devono essere disabilitate o riabilitate negli ambienti di produzione o staging di Pro, puoi inviare un [ticket di supporto Adobe Commerce](https://experienceleague.adobe.com/it/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide).
 
 >[!TIP]
 >
@@ -60,7 +60,7 @@ Se le e-mail in uscita devono essere disabilitate o riabilitate negli ambienti d
 
 Tutti i progetti Cloud vengono gestiti con un account centrale, pertanto solo l’assistenza ha accesso al dashboard SendGrid. SendGrid non fornisce funzionalità di restrizione dell&#39;account secondario.
 
-Per esaminare i registri attività per verificare lo stato di consegna o un elenco di indirizzi e-mail non recapitati, rifiutati o bloccati, [invia un ticket di supporto Adobe Commerce](https://experienceleague.adobe.com/en/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide#submit-ticket). Il team di supporto **non può** recuperare i registri attività più vecchi di 30 giorni.
+Per esaminare i registri attività per verificare lo stato di consegna o un elenco di indirizzi e-mail non recapitati, rifiutati o bloccati, [invia un ticket di supporto Adobe Commerce](https://experienceleague.adobe.com/it/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide#submit-ticket). Il team di supporto **non può** recuperare i registri attività più vecchi di 30 giorni.
 
 Se possibile, includi le seguenti informazioni nella richiesta:
 
@@ -68,13 +68,13 @@ Se possibile, includi le seguenti informazioni nella richiesta:
 * il periodo in questione (solo negli ultimi 30 giorni)
 * oggetto dell’e-mail
 
-Per gestire in modo più efficace le impostazioni di recapito e-mail, utilizza il tuo [server SMTP o provider di servizi di recapito e-mail](https://experienceleague.adobe.com/en/docs/commerce-admin/systems/communications/email-communications). Per seguire da vicino lo stack di Cloud Service, è inoltre possibile registrarsi per il proprio account del servizio SendGrid.
+Per gestire in modo più efficace le impostazioni di recapito e-mail, utilizza il tuo [server SMTP o provider di servizi di recapito e-mail](https://experienceleague.adobe.com/it/docs/commerce-admin/systems/communications/email-communications). Per seguire da vicino lo stack di Cloud Service, è inoltre possibile registrarsi per il proprio account del servizio SendGrid.
 
 >[!IMPORTANT]
 >
 >Se si utilizza un account SendGrid personalizzato, è necessario gestirlo in modo indipendente e gestire eventuali problemi direttamente con SendGrid anziché tramite il supporto Adobe.
 >
->Per abilitare il servizio SendGrid proprietario o aggiornare una chiave API esistente, [invia un ticket di supporto Adobe Commerce](https://experienceleague.adobe.com/en/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide#submit-ticket) e includi la chiave API per l&#39;account SendGrid.
+>Per abilitare il servizio SendGrid proprietario o aggiornare una chiave API esistente, [invia un ticket di supporto Adobe Commerce](https://experienceleague.adobe.com/it/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide#submit-ticket) e includi la chiave API per l&#39;account SendGrid.
 
 ## Posta identificata DomainKeys (DKIM)
 
@@ -86,7 +86,7 @@ DKIM è una tecnologia di autenticazione e-mail che consente ai provider di serv
 >
 >Per questo motivo, le e-mail transazionali inviate da ambienti Starter hanno più probabilità di essere contrassegnate come spam in quanto non possono essere autenticate completamente.  Negli ambienti Pro, l’abilitazione di DKIM autentica il dominio di invio, migliorando notevolmente il recapito dei messaggi e riducendo la possibilità che i messaggi vengano filtrati come spam.
 >
->Per migliorare il tasso di consegna dei messaggi, effettua l&#39;aggiornamento da Starter a Pro oppure utilizza il tuo server SMTP o il provider di servizi di consegna e-mail. Consulta [Configurare le connessioni e-mail](https://experienceleague.adobe.com/en/docs/commerce-admin/systems/communications/email-communications) nella _Guida di Admin Systems_.
+>Per migliorare il tasso di consegna dei messaggi, effettua l&#39;aggiornamento da Starter a Pro oppure utilizza il tuo server SMTP o il provider di servizi di consegna e-mail. Consulta [Configurare le connessioni e-mail](https://experienceleague.adobe.com/it/docs/commerce-admin/systems/communications/email-communications) nella _Guida di Admin Systems_.
 
 ### Autenticazione del mittente e del dominio
 
@@ -98,7 +98,7 @@ Per abilitare SendGrid per l’invio di e-mail transazionali per conto dell’ut
 
 **Per abilitare l&#39;autenticazione del dominio**:
 
-1. Per richiedere l&#39;abilitazione di DKIM per un dominio specifico (**Solo ambienti di staging e produzione Pro**), invia un [ticket di supporto](https://experienceleague.adobe.com/en/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide#submit-ticket).
+1. Per richiedere l&#39;abilitazione di DKIM per un dominio specifico (**Solo ambienti di staging e produzione Pro**), invia un [ticket di supporto](https://experienceleague.adobe.com/it/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide#submit-ticket).
 1. Quindi, aggiorna la configurazione DNS con i record `TXT` e `CNAME` forniti nel ticket di supporto.
 
 **Esempio di record `TXT` con ID account**:
@@ -149,7 +149,7 @@ dig CNAME s2._domainkey.domain_name
 
 La soglia delle e-mail transazionali si riferisce al numero di messaggi e-mail transazionali che puoi inviare dagli ambienti Pro entro un periodo di tempo specifico, ad esempio 12.000 e-mail al mese da ambienti non di produzione. La soglia è progettata per proteggere dall’invio di spam e potenzialmente danneggiare la reputazione delle e-mail.
 
-Non vi sono limiti rigidi al numero di e-mail che possono essere inviate nell’ambiente di produzione, purché il punteggio di reputazione dell’invio dell’e-mail sia pari o superiore al 95%. Il numero di e-mail non recapitate o rifiutate e se i registri di posta indesiderata basati su DNS hanno contrassegnato il dominio come potenziale origine di posta indesiderata influiscono sul punteggio. Vedere [Messaggi e-mail non inviati quando i crediti SendGrid sono stati superati in Adobe Commerce](https://experienceleague.adobe.com/en/docs/experience-cloud-kcs/kbarticles/ka-25701) nella _Knowledge Base di supporto di Commerce_.
+Non vi sono limiti rigidi al numero di e-mail che possono essere inviate nell’ambiente di produzione, purché il punteggio di reputazione dell’invio dell’e-mail sia pari o superiore al 95%. Il numero di e-mail non recapitate o rifiutate e se i registri di posta indesiderata basati su DNS hanno contrassegnato il dominio come potenziale origine di posta indesiderata influiscono sul punteggio. Vedere [Messaggi e-mail non inviati quando i crediti SendGrid sono stati superati in Adobe Commerce](https://experienceleague.adobe.com/it/docs/experience-cloud-kcs/kbarticles/ka-25701) nella _Knowledge Base di supporto di Commerce_.
 
 Ogni nodo Web scrive solo le e-mail inviate da tale nodo nel proprio file `/var/log/mail.log`. Il file non è aggregato tra nodi e non può essere esportato in New Relic. È quindi necessario controllare il file `mail.log` direttamente su ciascun nodo Web.
 
@@ -159,7 +159,7 @@ Ogni nodo Web scrive solo le e-mail inviate da tale nodo nel proprio file `/var/
 
 1. Utilizza SSH per connettersi a ogni nodo web nell’ambiente.
 
-   Utilizza il comando seguente per elencare l’URL SSH per ogni nodo, quindi connettiti a ogni nodo. È inoltre possibile utilizzare l&#39;opzione `--instance` per selezionare un nodo specifico. Vedere [`environment:ssh`](https://experienceleague.adobe.com/en/docs/commerce-on-cloud/user-guide/dev-tools/cloud-cli/cloud-cli-reference#environmentssh) nel riferimento a Cloud CLI.
+   Utilizza il comando seguente per elencare l’URL SSH per ogni nodo, quindi connettiti a ogni nodo. È inoltre possibile utilizzare l&#39;opzione `--instance` per selezionare un nodo specifico. Vedere [`environment:ssh`](https://experienceleague.adobe.com/it/docs/commerce-on-cloud/user-guide/dev-tools/cloud-cli/cloud-cli-reference#environmentssh) nel riferimento a Cloud CLI.
 
    ```bash
    magento-cloud ssh --all
@@ -167,7 +167,7 @@ Ogni nodo Web scrive solo le e-mail inviate da tale nodo nel proprio file `/var/
 
 1. Su ogni nodo Web, controllare il file `/var/log/mail.log` per `authentication failed : Maximum credits exceeded` voci.
 
-   Se sono presenti `authentication failed` voci di registro e il punteggio di reputazione per l&#39;invio dell&#39;e-mail è pari o superiore al 95%, [invia un ticket di supporto Adobe Commerce](https://experienceleague.adobe.com/en/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide#support-case) per richiedere un aumento dell&#39;allocazione del credito.
+   Se sono presenti `authentication failed` voci di registro e il punteggio di reputazione per l&#39;invio dell&#39;e-mail è pari o superiore al 95%, [invia un ticket di supporto Adobe Commerce](https://experienceleague.adobe.com/it/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide#support-case) per richiedere un aumento dell&#39;allocazione del credito.
 
 >[!IMPORTANT]
 >
@@ -183,6 +183,6 @@ Un elenco di soppressione delle e-mail blocca la consegna agli indirizzi elencat
 
 Per evitare che le e-mail vengano inviate alla cartella di posta indesiderata, segui l&#39;articolo sulle best practice di Sendgrid, [Why Are My Email Going to Spam?](https://www.twilio.com/en-us/blog/insights/10-tips-to-keep-email-out-of-the-spam-folder) (Perché le e-mail verranno inviate allo spam).
 
-Se alcuni destinatari non ricevono le e-mail, puoi [Inviare un ticket di supporto Adobe Commerce](https://experienceleague.adobe.com/en/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide#submit-ticket) per richiedere una revisione degli elenchi di soppressione e rimuovere i destinatari, se necessario.
+Se alcuni destinatari non ricevono le e-mail, puoi [Inviare un ticket di supporto Adobe Commerce](https://experienceleague.adobe.com/it/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide#submit-ticket) per richiedere una revisione degli elenchi di soppressione e rimuovere i destinatari, se necessario.
 
 Per ulteriori dettagli, fare riferimento a [Cos&#39;è un elenco di soppressione?](https://www.twilio.com/en-us/blog/insights/what-is-a-suppression-list)
