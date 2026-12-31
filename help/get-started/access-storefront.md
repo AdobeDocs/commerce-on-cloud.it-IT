@@ -24,11 +24,9 @@ topic_v2:
     internal-label: Insights
 source-git-commit: 285a91916015e03b506195f3cb027c779976fdf0
 workflow-type: tm+mt
-source-wordcount: 379
+source-wordcount: '379'
 ht-degree: 0%
-
 ---
-
 # Accedere al pannello di amministrazione di Commerce
 
 Gli utenti con accesso amministrativo al pannello di amministrazione di Commerce possono aggiungere utenti, configurare servizi di store, completare il lavoro di configurazione e personalizzazione dello store e altro ancora.

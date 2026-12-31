@@ -10,9 +10,7 @@ source-git-commit: 6bab2df0240c8b74a455de73fbf7a7645a46e904
 workflow-type: tm+mt
 source-wordcount: '398'
 ht-degree: 8%
-
 ---
-
 
 # Commerce su infrastruttura cloud {#user-guide}
 
