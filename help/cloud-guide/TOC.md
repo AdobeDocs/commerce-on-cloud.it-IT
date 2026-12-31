@@ -10,9 +10,7 @@ source-git-commit: 6bab2df0240c8b74a455de73fbf7a7645a46e904
 workflow-type: tm+mt
 source-wordcount: '398'
 ht-degree: 8%
-
 ---
-
 
 # Commerce su infrastruttura cloud {#user-guide}
 
@@ -27,7 +25,7 @@ ht-degree: 8%
   + [Flusso di lavoro professionale](architecture/pro-develop-deploy-workflow.md)
   + [Architettura scalata](architecture/scaled-architecture.md)
   + [Ridimensionamento automatico](architecture/autoscaling.md)
-+ [Introduzione](https://experienceleague.adobe.com/it/docs/commerce-on-cloud/start/overview)
++ [Introduzione](https://experienceleague.adobe.com/en/docs/commerce-on-cloud/start/overview)
 + Note sulla versione {#release-notes}
   + [Suite di strumenti cloud](release-notes/cloud-tools-suite.md)
   + [Pacchetto ECE-Strumenti](release-notes/ece-tools-package.md)
